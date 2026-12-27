@@ -1,0 +1,39 @@
+{
+  "dataset": {
+    "synthetic_resumes": 240,
+    "roles": [
+      "Backend Engineer",
+      "Data Engineer",
+      "Data Scientist",
+      "ML Engineer"
+    ],
+    "seed": 42,
+    "real_personal_data": false
+  },
+  "skill_extraction": {
+    "true_positives": 1608,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "paraphrase_probe": {
+    "snippets": 8,
+    "precision": 1.0,
+    "recall": 0.2143,
+    "note": "Skills described without taxonomy words are missed. This is the real-world failure mode."
+  },
+  "match_score_separation": {
+    "strong_mean_score": 82.58,
+    "weak_mean_score": 44.45,
+    "strong_min_score": 72.67,
+    "weak_max_score": 63.58,
+    "auc_strong_vs_weak": 1.0
+  },
+  "honest_limits": [
+    "Synthetic resumes use taxonomy vocabulary, so extraction scores are a ceiling, not field performance.",
+    "Score separation is by construction (strong resumes cover more required skills); it validates the rubric, not hiring outcomes.",
+    "No semantic matching: a skill described without taxonomy words will be missed."
+  ]
+}
